@@ -340,21 +340,57 @@ section > *,
 .form-row { display: grid; grid-template-columns: 1fr; gap: 8px; }
 @media (min-width: 520px) { .form-row.wide { grid-template-columns: 1fr 1fr; } }
 label { font-size: 11px; font-weight: 600; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.4px; display: block; margin-bottom: 3px; }
-input, select {
+input {
   width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--panel-edge);
   background: var(--panel); color: var(--ink); font-family: inherit; font-size: 14px;
   transition: var(--transition); outline: none;
 }
-input:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-dim); }
-select option {
-  background: var(--panel-strong);
-  color: var(--ink);
-  padding: 8px;
+input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-dim); }
+input::placeholder { color: var(--mute); opacity: 0.7; }
+input[type="color"] {
+  width: 100%; height: 44px; padding: 0; border: none; border-radius: 10px;
+  background: var(--panel); border: 1px solid var(--panel-edge);
+  cursor: pointer; transition: var(--transition);
 }
-select option:checked {
-  background: var(--accent);
-  color: #fff;
+input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+input[type="color"]::-webkit-color-swatch { border: none; border-radius: 9px; }
+input[type="file"] {
+  color: var(--ink); background: var(--panel); border: 1px solid var(--panel-edge);
+  border-radius: 10px; padding: 10px 12px; cursor: pointer;
 }
+input[type="file"]::-webkit-file-upload-button {
+  background: var(--panel-edge); color: var(--ink-soft); border: none;
+  border-radius: 6px; padding: 6px 12px; margin-right: 8px; cursor: pointer;
+  font-weight: 600; font-size: 12px;
+}
+
+/* ---- CUSTOM SELECT (replaces native select for full theme control) ---- */
+.custom-select {
+  position: relative; display: inline-block; width: 100%;
+}
+.custom-select-trigger {
+  display: flex; align-items: center; justify-content: space-between;
+  width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--panel-edge);
+  background: var(--panel); color: var(--ink); font-size: 14px; cursor: pointer;
+  transition: var(--transition);
+}
+.custom-select-trigger:hover { border-color: var(--accent); }
+.custom-select-trigger .chevron { font-size: 12px; color: var(--mute); transition: transform 0.2s; }
+.custom-select.open .custom-select-trigger .chevron { transform: rotate(180deg); }
+.custom-select-options {
+  position: absolute; top: calc(100% + 6px); left: 0; right: 0;
+  background: var(--panel-strong); border: 1px solid var(--panel-edge);
+  border-radius: 10px; max-height: 220px; overflow-y: auto;
+  z-index: 100; display: none; box-shadow: var(--shadow);
+}
+.custom-select.open .custom-select-options { display: block; }
+.custom-select-option {
+  padding: 10px 12px; color: var(--ink); cursor: pointer;
+  font-size: 14px; border-bottom: 1px solid var(--panel-edge);
+}
+.custom-select-option:last-child { border-bottom: none; }
+.custom-select-option:hover { background: var(--accent); color: #fff; }
+.custom-select-option.selected { background: var(--accent-dim); color: var(--accent-2); font-weight: 600; }
 input::placeholder { color: var(--mute); opacity: 0.7; }
 input[type="color"] {
   width: 100%; height: 44px; padding: 0; border: none; border-radius: 10px;

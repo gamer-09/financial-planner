@@ -605,12 +605,66 @@ function onSystemThemeChange(e) {
   renderAll();
 }
 
+function customSelectHtml(id, label, options, selectedValue) {
+  const optsHtml = options.map(opt => {
+    const sel = opt.value === selectedValue;
+    return `<div class="custom-select-option${sel ? ' selected' : ''}" data-value="${escHtml(opt.value)}">${escHtml(opt.label)}</div>`;
+  }).join('');
+  return `
+    <div class="custom-select" id="${id}-wrap" data-value="${escHtml(selectedValue)}">
+      <div class="custom-select-trigger" id="${id}-trigger">
+        <span id="${id}-label">${escHtml(options.find(o => o.value === selectedValue)?.label || options[0].label)}</span>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="custom-select-options" id="${id}-options">
+        ${optsHtml}
+      </div>
+    </div>
+  `;
+}
+
+function setupCustomSelect(id, onChange) {
+  const wrap = $(`#${id}-wrap`);
+  const trigger = $(`#${id}-trigger`);
+  const options = $(`#${id}-options`);
+  if (!wrap || !trigger || !options) return;
+  let isOpen = false;
+  trigger.addEventListener('click', (e) => {
+    e.stopPropagation();
+    isOpen = !isOpen;
+    wrap.classList.toggle('open', isOpen);
+  });
+  options.querySelectorAll('.custom-select-option').forEach(opt => {
+    opt.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const val = opt.getAttribute('data-value');
+      const lbl = opt.textContent;
+      wrap.setAttribute('data-value', val);
+      $(`#${id}-label`).textContent = lbl;
+      options.querySelectorAll('.custom-select-option').forEach(o => o.classList.remove('selected'));
+      opt.classList.add('selected');
+      isOpen = false;
+      wrap.classList.remove('open');
+      if (onChange) onChange(val);
+    });
+  });
+  // Close on outside click
+  document.addEventListener('click', (e) => {
+    if (isOpen && !wrap.contains(e.target)) {
+      isOpen = false;
+      wrap.classList.remove('open');
+    }
+  });
+}
+
 function openSettings() {
   const sheet = $('#sheet'); const sheetBody = $('#sheet-body');
   if (!sheet || !sheetBody) return;
   sheet.classList.add('open');
   const theme = state.user.theme || 'dark';
   const accent = state.user.accent || '#6366f1';
+  const budgetDay = state.user.budgetDay || 1;
+  const currency = state.user.currency || '$';
   sheetBody.innerHTML = `
     <div class="sheet-head"><div style="display:flex;align-items:center;gap:10px"><div class="mark" style="width:32px;height:32px;font-size:15px;background:var(--accent-dim);color:var(--accent)">&#9881;</div><div><div class="brand-sub" style="color:var(--mute)">Settings</div><div style="font-weight:700;color:var(--ink);font-size:15px">Preferences &amp; account</div></div></div><button class="sheet-close">&#215;</button></div>
     <div class="form" style="gap:18px">
@@ -623,13 +677,13 @@ function openSettings() {
         </div>
         <div class="form-row wide">
           <label>Currency</label>
-          <select id="st-currency">
-            <option value="$" ${state.user.currency==='$'?'selected':''}>$ USD</option>
-            <option value="&#8377;" ${state.user.currency==='&#8377;'?'selected':''}>&#8377; INR</option>
-            <option value="&#8356;" ${state.user.currency==='&#8356;'?'selected':''}>&#8356; GBP</option>
-            <option value="&#8364;" ${state.user.currency==='&#8364;'?'selected':''}>&#8364; EUR</option>
-            <option value="&#165;" ${state.user.currency==='&#165;'?'selected':''}>&#165; JPY</option>
-          </select>
+          ${customSelectHtml('st-currency', 'Currency', [
+            { value: '$', label: '$ USD' },
+            { value: '&#8377;', label: '&#8377; INR' },
+            { value: '&#8356;', label: '&#8356; GBP' },
+            { value: '&#8364;', label: '&#8364; EUR' },
+            { value: '&#165;', label: '&#165; JPY' }
+          ], currency)}
         </div>
       </div>
 
@@ -643,9 +697,11 @@ function openSettings() {
         </div>
         <div class="form-row wide">
           <label>Budget resets on day of month</label>
-          <select id="st-budget-day">
-            ${[1,15,28].map(d => `<option value="${d}" ${state.user.budgetDay==d?'selected':''}>${d}${d===1?'st':d===15?'th':'th'}</option>`).join('')}
-          </select>
+          ${customSelectHtml('st-budget-day', 'Reset day', [
+            { value: '1', label: '1st' },
+            { value: '15', label: '15th' },
+            { value: '28', label: '28th' }
+          ], String(budgetDay))}
         </div>
       </div>
 
@@ -654,11 +710,11 @@ function openSettings() {
         <div style="font-weight:700;color:var(--ink-soft);font-size:11px;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:10px">Appearance</div>
         <div class="form-row wide">
           <label>Theme</label>
-          <select id="st-theme">
-            <option value="dark" ${theme==='dark'?'selected':''}>Dark</option>
-            <option value="light" ${theme==='light'?'selected':''}>Light</option>
-            <option value="system" ${theme==='system'?'selected':''}>System</option>
-          </select>
+          ${customSelectHtml('st-theme', 'Theme', [
+            { value: 'dark', label: 'Dark' },
+            { value: 'light', label: 'Light' },
+            { value: 'system', label: 'System' }
+          ], theme)}
         </div>
         <div class="form-row wide">
           <label>Accent color</label>
@@ -716,19 +772,19 @@ function openSettings() {
   // Profile + budget save
   sheetBody.querySelector('#st-save')?.addEventListener('click', () => {
     const nameEl = sheetBody.querySelector('#st-name');
-    const currencyEl = sheetBody.querySelector('#st-currency');
+    const currencyWrap = sheetBody.querySelector('#st-currency-wrap');
     const budgetEl = sheetBody.querySelector('#st-budget');
-    const budgetDayEl = sheetBody.querySelector('#st-budget-day');
+    const budgetDayWrap = sheetBody.querySelector('#st-budget-day-wrap');
     if (nameEl) state.user.name = nameEl.value.trim() || 'User';
-    if (currencyEl) state.user.currency = currencyEl.value;
+    if (currencyWrap) state.user.currency = currencyWrap.getAttribute('data-value');
     if (budgetEl) state.user.monthlyBudget = parseFloat(budgetEl.value) || 0;
-    if (budgetDayEl) state.user.budgetDay = parseInt(budgetDayEl.value);
+    if (budgetDayWrap) state.user.budgetDay = parseInt(budgetDayWrap.getAttribute('data-value'));
     save(); closeSheet(); renderAll(); showToast('Settings saved');
   });
 
-  // Theme
-  sheetBody.querySelector('#st-theme')?.addEventListener('change', (e) => {
-    applyTheme(e.target.value);
+  // Theme custom select
+  setupCustomSelect('st-theme', (val) => {
+    applyTheme(val);
     applyAccent();
     showToast('Theme changed');
   });
