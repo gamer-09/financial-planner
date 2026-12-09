@@ -419,9 +419,20 @@ function openAddTransaction() {
       </div>
       <div class="form-row wide">
         <label>Category</label>
-        <select id="tx-category">
-          <option>General</option><option>Food &amp; Dining</option><option>Transport</option><option>Housing</option><option>Utilities</option><option>Entertainment</option><option>Health</option><option>Shopping</option><option>Salary</option><option>Freelance</option><option>Investment</option><option>Other</option>
-        </select>
+        ${customSelectHtml('tx-category', 'Category', [
+          { value: 'General', label: 'General' },
+          { value: 'Food & Dining', label: 'Food & Dining' },
+          { value: 'Transport', label: 'Transport' },
+          { value: 'Housing', label: 'Housing' },
+          { value: 'Utilities', label: 'Utilities' },
+          { value: 'Entertainment', label: 'Entertainment' },
+          { value: 'Health', label: 'Health' },
+          { value: 'Shopping', label: 'Shopping' },
+          { value: 'Salary', label: 'Salary' },
+          { value: 'Freelance', label: 'Freelance' },
+          { value: 'Investment', label: 'Investment' },
+          { value: 'Other', label: 'Other' }
+        ], 'General')}
       </div>
       <div class="form-row wide">
         <label>Note</label>
@@ -445,13 +456,14 @@ function openAddTransaction() {
     });
   });
   sheetBody.querySelector('#tx-date').value = new Date().toISOString().slice(0,10);
+  setupCustomSelect('tx-category');
   sheetBody.querySelector('#tx-form').addEventListener('submit', (e) => {
     e.preventDefault();
     const amount = parseFloat(sheetBody.querySelector('#tx-amount').value);
     if (!amount || amount <= 0) { showToast('Enter a valid amount', 1500); return; }
     addTransaction({
       type: currentType, amount,
-      category: sheetBody.querySelector('#tx-category').value,
+      category: sheetBody.querySelector('#tx-category-wrap').getAttribute('data-value'),
       note: sheetBody.querySelector('#tx-note').value.trim(),
       date: sheetBody.querySelector('#tx-date').value
     });
