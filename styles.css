@@ -281,6 +281,7 @@ section > *,
 
 /* ---- SHEET (slide-out panels) ---- */
 .sheet { position: fixed; inset: 0; z-index: 50; display: none; }
+.sheet.open { display: block; }
 .sheet-backdrop { position: absolute; inset: 0; background: rgba(15,23,42,0.35); backdrop-filter: blur(4px); }
 .sheet-panel {
   position: absolute; top: 0; right: 0; width: 100%; max-width: 440px; height: 100vh; max-height: 100vh;

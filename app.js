@@ -659,5 +659,17 @@ function init() {
 
   renderAll();
 }
-init();
+
+// Initialize when DOM is ready
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
+
+// Global error handler so failures surface as toasts instead of silent death
+globalThis.addEventListener('error', (e) => {
+  console.error('Flow app error:', e.message);
+  try { showToast('Error: ' + (e.message || 'unknown error'), 5000); } catch (_) {}
+});
 
