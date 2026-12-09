@@ -8,10 +8,10 @@
   --ink:        #0f172a;
   --ink-soft:   #334155;
   --mute:       #64748b;
-  --paper:      #ffffff;
-  --panel:      rgba(255, 255, 255, 0.6);
-  --panel-strong: rgba(255, 255, 255, 0.8);
-  --panel-edge: rgba(148, 163, 184, 0.2);
+  --paper:      #0f172a;
+  --panel:      rgba(255, 255, 255, 0.08);
+  --panel-strong: rgba(255, 255, 255, 0.12);
+  --panel-edge: rgba(148, 163, 184, 0.15);
 
   /* Accents */
   --accent:     #6366f1;
@@ -73,7 +73,7 @@ html {
 body {
   min-height: 100vh;
   height: 100%;
-  background: #f8fafc;
+  background: var(--paper);
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 15px;
