@@ -212,7 +212,10 @@ body {
 /* ---- HEADER ---- */
 .shell-header {
   display: flex; align-items: center; justify-content: space-between;
-  padding: 22px 0 4px; gap: 12px; flex-wrap: wrap;
+  padding: 20px 0 6px; gap: 12px; flex-wrap: wrap;
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--panel-edge);
 }
 .brand {
   display: flex; align-items: center; gap: 10px;
@@ -246,13 +249,38 @@ body {
   white-space: nowrap;
 }
 .icon-btn {
-  width: 38px; height: 38px; border-radius: 10px;
-  border: 1px solid var(--panel-edge); background: var(--panel);
-  color: var(--ink-soft); font-size: 16px; display: grid; place-items: center;
+  width: 44px; height: 44px; border-radius: 14px;
+  border: 1px solid var(--panel-edge);
+  background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+  color: var(--ink); font-size: 17px; display: grid; place-items: center;
   cursor: pointer; transition: var(--transition-spring);
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.05), 0 4px 12px rgba(0,0,0,0.3);
 }
-.icon-btn:hover { background: var(--panel-strong); border-color: var(--accent); color: var(--accent); transform: translateY(-2px) scale(1.05); box-shadow: var(--shadow-glow); }
+.icon-btn:hover {
+  background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  border-color: var(--accent);
+  color: #fff;
+  transform: translateY(-3px) scale(1.08);
+  box-shadow: 0 0 40px var(--accent-glow), 0 8px 24px rgba(0,0,0,0.4);
+}
 .icon-btn:active { transform: translateY(0) scale(0.95); }
+
+/* Month label - brighter against dark bg */
+.month-label {
+  font-size: 16px; font-weight: 800; color: var(--ink);
+  min-width: 130px; text-align: center; letter-spacing: -0.4px;
+  white-space: nowrap;
+  text-shadow: 0 0 20px rgba(0,0,0,0.4);
+}
+
+/* Brand mark - brighter glow */
+.mark {
+  width: 44px; height: 44px; border-radius: 14px;
+  background: var(--accent-gradient);
+  display: grid; place-items: center; color: #fff;
+  box-shadow: 0 0 40px var(--accent-glow);
+  flex-shrink: 0;
+}
 
 /* ---- CARDS ---- */
 .card {
