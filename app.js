@@ -419,20 +419,20 @@ function openAddTransaction() {
       </div>
       <div class="form-row wide">
         <label>Category</label>
-        ${customSelectHtml('tx-category', 'Category', [
-          { value: 'General', label: 'General' },
-          { value: 'Food & Dining', label: 'Food & Dining' },
-          { value: 'Transport', label: 'Transport' },
-          { value: 'Housing', label: 'Housing' },
-          { value: 'Utilities', label: 'Utilities' },
-          { value: 'Entertainment', label: 'Entertainment' },
-          { value: 'Health', label: 'Health' },
-          { value: 'Shopping', label: 'Shopping' },
-          { value: 'Salary', label: 'Salary' },
-          { value: 'Freelance', label: 'Freelance' },
-          { value: 'Investment', label: 'Investment' },
-          { value: 'Other', label: 'Other' }
-        ], 'General')}
+        <select id="tx-category">
+          <option value="General">General</option>
+          <option value="Food & Dining">Food & Dining</option>
+          <option value="Transport">Transport</option>
+          <option value="Housing">Housing</option>
+          <option value="Utilities">Utilities</option>
+          <option value="Entertainment">Entertainment</option>
+          <option value="Health">Health</option>
+          <option value="Shopping">Shopping</option>
+          <option value="Salary">Salary</option>
+          <option value="Freelance">Freelance</option>
+          <option value="Investment">Investment</option>
+          <option value="Other">Other</option>
+        </select>
       </div>
       <div class="form-row wide">
         <label>Note</label>
@@ -456,14 +456,13 @@ function openAddTransaction() {
     });
   });
   sheetBody.querySelector('#tx-date').value = new Date().toISOString().slice(0,10);
-  setupCustomSelect('tx-category');
   sheetBody.querySelector('#tx-form').addEventListener('submit', (e) => {
     e.preventDefault();
     const amount = parseFloat(sheetBody.querySelector('#tx-amount').value);
     if (!amount || amount <= 0) { showToast('Enter a valid amount', 1500); return; }
     addTransaction({
       type: currentType, amount,
-      category: sheetBody.querySelector('#tx-category-wrap').getAttribute('data-value'),
+      category: sheetBody.querySelector('#tx-category').value,
       note: sheetBody.querySelector('#tx-note').value.trim(),
       date: sheetBody.querySelector('#tx-date').value
     });
@@ -617,58 +616,6 @@ function onSystemThemeChange(e) {
   renderAll();
 }
 
-function customSelectHtml(id, label, options, selectedValue) {
-  const optsHtml = options.map(opt => {
-    const sel = opt.value === selectedValue;
-    return `<div class="custom-select-option${sel ? ' selected' : ''}" data-value="${escHtml(opt.value)}">${escHtml(opt.label)}</div>`;
-  }).join('');
-  return `
-    <div class="custom-select" id="${id}-wrap" data-value="${escHtml(selectedValue)}">
-      <div class="custom-select-trigger" id="${id}-trigger">
-        <span id="${id}-label">${escHtml(options.find(o => o.value === selectedValue)?.label || options[0].label)}</span>
-        <span class="chevron">▾</span>
-      </div>
-      <div class="custom-select-options" id="${id}-options">
-        ${optsHtml}
-      </div>
-    </div>
-  `;
-}
-
-function setupCustomSelect(id, onChange) {
-  const wrap = $(`#${id}-wrap`);
-  const trigger = $(`#${id}-trigger`);
-  const options = $(`#${id}-options`);
-  if (!wrap || !trigger || !options) return;
-  let isOpen = false;
-  trigger.addEventListener('click', (e) => {
-    e.stopPropagation();
-    isOpen = !isOpen;
-    wrap.classList.toggle('open', isOpen);
-  });
-  options.querySelectorAll('.custom-select-option').forEach(opt => {
-    opt.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const val = opt.getAttribute('data-value');
-      const lbl = opt.textContent;
-      wrap.setAttribute('data-value', val);
-      $(`#${id}-label`).textContent = lbl;
-      options.querySelectorAll('.custom-select-option').forEach(o => o.classList.remove('selected'));
-      opt.classList.add('selected');
-      isOpen = false;
-      wrap.classList.remove('open');
-      if (onChange) onChange(val);
-    });
-  });
-  // Close on outside click
-  document.addEventListener('click', (e) => {
-    if (isOpen && !wrap.contains(e.target)) {
-      isOpen = false;
-      wrap.classList.remove('open');
-    }
-  });
-}
-
 function openSettings() {
   const sheet = $('#sheet'); const sheetBody = $('#sheet-body');
   if (!sheet || !sheetBody) return;
@@ -689,13 +636,13 @@ function openSettings() {
         </div>
         <div class="form-row wide">
           <label>Currency</label>
-          ${customSelectHtml('st-currency', 'Currency', [
-            { value: '$', label: '$ USD' },
-            { value: '&#8377;', label: '&#8377; INR' },
-            { value: '&#8356;', label: '&#8356; GBP' },
-            { value: '&#8364;', label: '&#8364; EUR' },
-            { value: '&#165;', label: '&#165; JPY' }
-          ], currency)}
+          <select id="st-currency">
+            <option value="$" ${currency === '$' ? 'selected' : ''}>$ USD</option>
+            <option value="&#8377;" ${currency === '&#8377;' ? 'selected' : ''}>&#8377; INR</option>
+            <option value="&#8356;" ${currency === '&#8356;' ? 'selected' : ''}>&#8356; GBP</option>
+            <option value="&#8364;" ${currency === '&#8364;' ? 'selected' : ''}>&#8364; EUR</option>
+            <option value="&#165;" ${currency === '&#165;' ? 'selected' : ''}>&#165; JPY</option>
+          </select>
         </div>
       </div>
 
@@ -709,11 +656,11 @@ function openSettings() {
         </div>
         <div class="form-row wide">
           <label>Budget resets on day of month</label>
-          ${customSelectHtml('st-budget-day', 'Reset day', [
-            { value: '1', label: '1st' },
-            { value: '15', label: '15th' },
-            { value: '28', label: '28th' }
-          ], String(budgetDay))}
+          <select id="st-budget-day">
+            <option value="1" ${budgetDay === 1 ? 'selected' : ''}>1st</option>
+            <option value="15" ${budgetDay === 15 ? 'selected' : ''}>15th</option>
+            <option value="28" ${budgetDay === 28 ? 'selected' : ''}>28th</option>
+          </select>
         </div>
       </div>
 
@@ -722,11 +669,11 @@ function openSettings() {
         <div style="font-weight:700;color:var(--ink-soft);font-size:11px;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:10px">Appearance</div>
         <div class="form-row wide">
           <label>Theme</label>
-          ${customSelectHtml('st-theme', 'Theme', [
-            { value: 'dark', label: 'Dark' },
-            { value: 'light', label: 'Light' },
-            { value: 'system', label: 'System' }
-          ], theme)}
+          <select id="st-theme">
+            <option value="dark" ${theme === 'dark' ? 'selected' : ''}>Dark</option>
+            <option value="light" ${theme === 'light' ? 'selected' : ''}>Light</option>
+            <option value="system" ${theme === 'system' ? 'selected' : ''}>System</option>
+          </select>
         </div>
         <div class="form-row wide">
           <label>Accent color</label>
@@ -740,17 +687,17 @@ function openSettings() {
         <label style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--panel-edge);cursor:pointer">
           <span>Budget limit warning</span>
           <label style="position:relative;display:inline-block;width:36px;height:20px;margin:0">
-            <input type="checkbox" id="st-alert-budget" ${state.user.alertBudget!==false?'checked':''} style="opacity:0;width:0;height:0;position:absolute">
+            <input type="checkbox" id="st-alert-budget" ${state.user.alertBudget !== false ? 'checked' : ''} style="opacity:0;width:0;height:0;position:absolute">
             <span style="position:absolute;inset:0;background:var(--panel-edge);border-radius:20px;transition:background 0.2s"></span>
-            <span style="position:absolute;top:2px;left:2px;width:16px;height:16px;background:#fff;border-radius:50%;transition:transform 0.2s;${state.user.alertBudget!==false?'transform:translateX(16px);background:var(--accent)':''}"></span>
+            <span style="position:absolute;top:2px;left:2px;width:16px;height:16px;background:#fff;border-radius:50%;transition:transform 0.2s;${state.user.alertBudget !== false ? 'transform:translateX(16px);background:var(--accent)' : ''}"></span>
           </label>
         </label>
         <label style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;cursor:pointer">
           <span>Over-budget warning</span>
           <label style="position:relative;display:inline-block;width:36px;height:20px;margin:0">
-            <input type="checkbox" id="st-alert-over" ${state.user.alertOver!==false?'checked':''} style="opacity:0;width:0;height:0;position:absolute">
+            <input type="checkbox" id="st-alert-over" ${state.user.alertOver !== false ? 'checked' : ''} style="opacity:0;width:0;height:0;position:absolute">
             <span style="position:absolute;inset:0;background:var(--panel-edge);border-radius:20px;transition:background 0.2s"></span>
-            <span style="position:absolute;top:2px;left:2px;width:16px;height:16px;background:#fff;border-radius:50%;transition:transform 0.2s;${state.user.alertOver!==false?'transform:translateX(16px);background:var(--expense)':''}"></span>
+            <span style="position:absolute;top:2px;left:2px;width:16px;height:16px;background:#fff;border-radius:50%;transition:transform 0.2s;${state.user.alertOver !== false ? 'transform:translateX(16px);background:var(--expense)' : ''}"></span>
           </label>
         </label>
       </div>
@@ -784,19 +731,19 @@ function openSettings() {
   // Profile + budget save
   sheetBody.querySelector('#st-save')?.addEventListener('click', () => {
     const nameEl = sheetBody.querySelector('#st-name');
-    const currencyWrap = sheetBody.querySelector('#st-currency-wrap');
+    const currencyEl = sheetBody.querySelector('#st-currency');
     const budgetEl = sheetBody.querySelector('#st-budget');
-    const budgetDayWrap = sheetBody.querySelector('#st-budget-day-wrap');
+    const budgetDayEl = sheetBody.querySelector('#st-budget-day');
     if (nameEl) state.user.name = nameEl.value.trim() || 'User';
-    if (currencyWrap) state.user.currency = currencyWrap.getAttribute('data-value');
+    if (currencyEl) state.user.currency = currencyEl.value;
     if (budgetEl) state.user.monthlyBudget = parseFloat(budgetEl.value) || 0;
-    if (budgetDayWrap) state.user.budgetDay = parseInt(budgetDayWrap.getAttribute('data-value'));
+    if (budgetDayEl) state.user.budgetDay = parseInt(budgetDayEl.value);
     save(); closeSheet(); renderAll(); showToast('Settings saved');
   });
 
-  // Theme custom select
-  setupCustomSelect('st-theme', (val) => {
-    applyTheme(val);
+  // Theme select
+  sheetBody.querySelector('#st-theme')?.addEventListener('change', (e) => {
+    applyTheme(e.target.value);
     applyAccent();
     showToast('Theme changed');
   });
