@@ -107,59 +107,99 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* ---- BACKGROUND MESH (alive, animated, premium) ---- */
+/* ---- BACKGROUND MESH (premium, alive, elegant) ---- */
 .mesh {
   position: fixed; inset: 0; z-index: -1; pointer-events: none;
   overflow: hidden;
 }
+
+/* Base tone for dark theme */
 .mesh::before {
   content: ''; position: absolute; inset: 0;
-  background-image:
-    radial-gradient(circle at 25% 25%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
-    radial-gradient(circle at 75% 75%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
-    radial-gradient(circle at 50% 0%, rgba(6, 182, 212, 0.08) 0%, transparent 40%);
-  opacity: 0.6;
+  background: radial-gradient(
+    circle at 50% 30%,
+    rgba(99, 102, 241, 0.16) 0%,
+    rgba(30, 41, 59, 0) 55%
+  );
 }
-.mesh::after {
-  content: ''; position: absolute; inset: 0;
-  background-image:
-    linear-gradient(var(--panel-edge) 1px, transparent 1px),
-    linear-gradient(90deg, var(--panel-edge) 1px, transparent 1px);
-  background-size: 40px 40px;
-  opacity: 0.3;
-  pointer-events: none;
+
+/* DARK THEME backdrop */
+[data-theme="dark"] .mesh::before,
+:root .mesh::before {
+  background: radial-gradient(
+    circle at 40% 35%,
+    rgba(99, 102, 241, 0.14) 0%,
+    rgba(15, 23, 42, 0) 60%
+  );
 }
+
+/* LIGHT THEME base tone */
+[data-theme="light"] .mesh::before {
+  background: radial-gradient(
+    circle at 40% 35%,
+    rgba(99, 102, 241, 0.08) 0%,
+    rgba(241, 245, 249, 0) 60%
+  );
+}
+
+/* Floating gradient orbs — dark theme */
 .blob {
-  position: absolute; border-radius: 45% 55% 45% 55% / 45% 55% 45% 55%;
-  filter: blur(70px);
-  opacity: 0.35; animation: drift 18s ease-in-out infinite;
+  position: absolute; border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0; animation: drift 20s ease-in-out infinite;
 }
-.blob-1 { width: 700px; height: 700px; background: #8b5cf6; top: -15%; left: -10%; animation-name: drift1; }
-.blob-2 { width: 650px; height: 650px; background: #3b82f6; bottom: -15%; right: -8%; animation-name: drift2; animation-duration: 22s; }
-.blob-3 { width: 550px; height: 550px; background: #06b6d4; top: 35%; left: 45%; animation-name: drift3; animation-duration: 24s; opacity: 0.3; }
-.blob-4 { width: 500px; height: 500px; background: #a855f7; bottom: 15%; right: 30%; animation-name: drift4; animation-duration: 26s; opacity: 0.25; }
-@keyframes drift1 { 0%,100%{transform:translate(0,0) scale(1) rotate(0deg);} 33%{transform:translate(60px,-50px) scale(1.1) rotate(12deg);} 66%{transform:translate(-30px,40px) scale(0.95) rotate(-10deg);} 100%{transform:translate(0,0) scale(1) rotate(0deg);} }
-@keyframes drift2 { 0%,100%{transform:translate(0,0) scale(1) rotate(0deg);} 33%{transform:translate(-50px,60px) scale(1.1) rotate(-12deg);} 66%{transform:translate(40px,-50px) scale(0.95) rotate(10deg);} 100%{transform:translate(0,0) scale(1) rotate(0deg);} }
-@keyframes drift3 { 0%,100%{transform:translate(0,0) scale(1) rotate(0deg);} 50%{transform:translate(50px,-60px) scale(1.05) rotate(8deg);} 100%{transform:translate(0,0) scale(1) rotate(0deg);} }
-@keyframes drift4 { 0%,100%{transform:translate(0,0) scale(1) rotate(0deg);} 50%{transform:translate(-60px,50px) scale(1.05) rotate(-8deg);} 100%{transform:translate(0,0) scale(1) rotate(0deg);} }
+.blob-1 { width: 800px; height: 800px; background: #8b5cf6; top: -20%; left: -12%; animation-name: drift1; opacity: 0.28; }
+.blob-2 { width: 700px; height: 700px; background: #3b82f6; bottom: -18%; right: -10%; animation-name: drift2; animation-duration: 24s; opacity: 0.24; }
+.blob-3 { width: 600px; height: 600px; background: #06b6d4; top: 30%; left: 40%; animation-name: drift3; animation-duration: 26s; opacity: 0.2; }
+.blob-4 { width: 500px; height: 500px; background: #a855f7; bottom: 10%; right: 25%; animation-name: drift4; animation-duration: 28s; opacity: 0.18; }
 
-/* Light theme mesh tints — softer, elegant */
-[data-theme="light"] .blob {
-  opacity: 0.18;
+@keyframes drift1 {
+  0%,100% { transform: translate(0,0) scale(1) rotate(0deg); }
+  25% { transform: translate(70px,-60px) scale(1.15) rotate(6deg); }
+  50% { transform: translate(-40px,50px) scale(0.9) rotate(-6deg); }
+  75% { transform: translate(30px,-30px) scale(1.05) rotate(4deg); }
+  100% { transform: translate(0,0) scale(1) rotate(0deg); }
 }
-[data-theme="light"] .blob-1 { background: #a78bfa; }
-[data-theme="light"] .blob-2 { background: #60a5fa; }
-[data-theme="light"] .blob-3 { background: #22d3ee; }
-[data-theme="light"] .blob-4 { background: #fbbf24; }
+@keyframes drift2 {
+  0%,100% { transform: translate(0,0) scale(1) rotate(0deg); }
+  25% { transform: translate(-60px,70px) scale(1.15) rotate(-6deg); }
+  50% { transform: translate(50px,-40px) scale(0.9) rotate(6deg); }
+  75% { transform: translate(-30px,40px) scale(1.05) rotate(-4deg); }
+  100% { transform: translate(0,0) scale(1) rotate(0deg); }
+}
+@keyframes drift3 {
+  0%,100% { transform: translate(0,0) scale(1) rotate(0deg); }
+  50% { transform: translate(60px,-70px) scale(1.1) rotate(5deg); }
+  100% { transform: translate(0,0) scale(1) rotate(0deg); }
+}
+@keyframes drift4 {
+  0%,100% { transform: translate(0,0) scale(1) rotate(0deg); }
+  50% { transform: translate(-70px,60px) scale(1.1) rotate(-5deg); }
+  100% { transform: translate(0,0) scale(1) rotate(0deg); }
+}
 
-/* Sheet backdrop subtle gradient */
+/* Light theme — softer, more elegant blobs */
+[data-theme="light"] .blob-1 { background: #a78bfa; opacity: 0.14; }
+[data-theme="light"] .blob-2 { background: #60a5fa; opacity: 0.12; }
+[data-theme="light"] .blob-3 { background: #22d3ee; opacity: 0.1; }
+[data-theme="light"] .blob-4 { background: #fbbf24; opacity: 0.09; }
+
+/* Sheet backdrop — elegant gradient both themes */
 .sheet-backdrop {
   position: absolute; inset: 0;
-  background: linear-gradient(135deg, rgba(2, 6, 23, 0.5) 0%, rgba(15, 23, 42, 0.35) 100%);
-  backdrop-filter: blur(12px);
+  background: linear-gradient(135deg,
+    rgba(15, 23, 42, 0.55) 0%,
+    rgba(30, 41, 59, 0.4) 50%,
+    rgba(2, 6, 23, 0.6) 100%
+  );
+  backdrop-filter: blur(14px);
 }
 [data-theme="light"] .sheet-backdrop {
-  background: linear-gradient(135deg, rgba(0, 0, 0, 0.25) 0%, rgba(241, 245, 249, 0.5) 100%);
+  background: linear-gradient(135deg,
+    rgba(241, 245, 249, 0.7) 0%,
+    rgba(226, 232, 240, 0.5) 50%,
+    rgba(241, 245, 249, 0.7) 100%
+  );
 }
 
 /* ---- SHELL ---- */
