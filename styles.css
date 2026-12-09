@@ -264,7 +264,7 @@ section > *,
 }
 .budget-name { font-weight: 600; color: var(--ink); font-size: 13.5px; }
 .budget-cat { font-size: 10px; font-family: var(--font-mono); color: var(--mute); text-transform: uppercase; letter-spacing: 0.4px; }
-.budget-progress { height: 5px; background: rgba(148,163,184,0.14); border-radius: 4px; overflow: hidden; min-width: 0; }
+.budget-progress { height: 5px; background: var(--panel-edge); border-radius: 4px; overflow: hidden; min-width: 0; }
 .budget-progress-fill { height: 100%; border-radius: 4px; transition: width 400ms ease; }
 .budget-pct { font-size: 11px; font-weight: 700; font-family: var(--font-mono); min-width: 30px; text-align: right; }
 .empty {
@@ -281,7 +281,7 @@ section > *,
 .savings-goal .goal-head { display: flex; justify-content: space-between; align-items: start; }
 .savings-goal .goal-title { font-weight: 700; color: var(--ink); font-size: 14px; }
 .savings-goal .goal-target { font-size: 10.5px; color: var(--mute); font-family: var(--font-mono); }
-.savings-goal .goal-progress { height: 6px; background: rgba(148,163,184,0.14); border-radius: 5px; overflow: hidden; margin-top: 3px; }
+.savings-goal .goal-progress { height: 6px; background: var(--panel-edge); border-radius: 5px; overflow: hidden; margin-top: 3px; }
 .savings-goal .goal-progress-fill { height: 100%; background: linear-gradient(90deg, var(--savings), var(--accent)); border-radius: 5px; width: 0%; transition: width 500ms ease; }
 .savings-goal .goal-foot { display: flex; justify-content: space-between; font-size: 11px; color: var(--mute); font-family: var(--font-mono); margin-top: 4px; }
 
@@ -305,7 +305,7 @@ section > *,
 .tx-meta { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
 .tx-title { font-weight: 600; color: var(--ink); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tx-sub { font-size: 10px; color: var(--mute); font-family: var(--font-mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.tx-category { font-size: 9.5px; font-weight: 600; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.3px; padding: 2px 7px; border-radius: 7px; background: rgba(148,163,184,0.1); color: var(--ink-soft); white-space: nowrap; }
+.tx-category { font-size: 9.5px; font-weight: 600; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.3px; padding: 2px 7px; border-radius: 7px; background: var(--panel-edge); color: var(--ink-soft); white-space: nowrap; }
 .tx-row.income .tx-category { background: var(--income-dim); color: var(--income); }
 .tx-row.expense .tx-category { background: var(--expense-dim); color: var(--expense); }
 .tx-amount { font-weight: 800; font-family: var(--font-mono); font-size: 13px; text-align: right; white-space: nowrap; }
@@ -354,6 +354,23 @@ select option {
 select option:checked {
   background: var(--accent);
   color: #fff;
+}
+input::placeholder { color: var(--mute); opacity: 0.7; }
+input[type="color"] {
+  width: 100%; height: 44px; padding: 0; border: none; border-radius: 10px;
+  background: var(--panel); border: 1px solid var(--panel-edge);
+  cursor: pointer; transition: var(--transition);
+}
+input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+input[type="color"]::-webkit-color-swatch { border: none; border-radius: 9px; }
+input[type="file"] {
+  color: var(--ink); background: var(--panel); border: 1px solid var(--panel-edge);
+  border-radius: 10px; padding: 10px 12px; cursor: pointer;
+}
+input[type="file"]::-webkit-file-upload-button {
+  background: var(--panel-edge); color: var(--ink-soft); border: none;
+  border-radius: 6px; padding: 6px 12px; margin-right: 8px; cursor: pointer;
+  font-weight: 600; font-size: 12px;
 }
 .tx-type-toggle { display: flex; gap: 5px; background: var(--panel-edge); padding: 4px; border-radius: 10px; }
 .type-pill { flex: 1; padding: 9px; border-radius: 8px; border: none; background: transparent; color: var(--mute); font-weight: 600; font-size: 12.5px; cursor: pointer; transition: var(--transition); text-align: center; }
