@@ -2,7 +2,7 @@
 
 A modern, single-page financial planner that tracks your money **from the beginning of the month to the end of it**. Built with income, expenditure, savings, and budget tracking — plus charts, export/import, and local data persistence.
 
-[**View live demo →**](https://samueludodong9.github.io/financial-planner/) *(once published to GitHub Pages)*
+[**View live demo →**](https://gamer-09.github.io/financial-planner/) *(live once GitHub Pages is enabled — one click in repo Settings → Pages)*
 
 ## What it tracks
 
@@ -63,9 +63,9 @@ node tests/test.js
 
 This repo is configured as a static site (HTML/CSS/JS only), so it works on GitHub Pages with no build.
 
-1. Push to a GitHub repository (e.g. `samueludodong9/financial-planner`).
-2. In the repo → **Settings → Pages** → Build and deployment → Source: **Deploy from a branch** → branch: `main` (or `master`), folder: `/ (root)`.
-3. Save. The site publishes to `https://<user>.github.io/financial-planner/`.
+1. Code is already pushed to `gamer-09/financial-planner`.
+2. In the repo → **Settings → Pages** → Build and deployment → Source: **Deploy from a branch** → branch: `main`, folder: `/ (root)`.
+3. Save. The site publishes to `https://gamer-09.github.io/financial-planner/`.
 
 ## Project structure
 
