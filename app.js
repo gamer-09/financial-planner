@@ -190,6 +190,31 @@ function renderMonthHeader() {
   if (!monthLabelEl) return;
   monthLabelEl.textContent = currentMonthLabel();
 }
+
+// ---- Animated number counter ----
+const animatedNums = {};
+function animateNum(id, from, to, fmtFn, color) {
+  const el = $(id);
+  if (!el) return;
+  const start = performance.now();
+  const duration = 700;
+  const diff = to - from;
+  const f = (now) => {
+    const p = Math.min((now - start) / duration, 1);
+    const eased = p < 0.5 ? 2 * p * p : -1 + (4 - 2 * p) * p;
+    const val = from + diff * eased;
+    el.textContent = fmtFn(val);
+    if (color) el.style.color = color;
+    if (p < 1 && typeof requestAnimationFrame === 'function') requestAnimationFrame(f);
+  };
+  if (typeof cancelAnimationFrame === 'function') cancelAnimationFrame(animatedNums[id]);
+  if (typeof requestAnimationFrame === 'function') {
+    animatedNums[id] = requestAnimationFrame(f);
+  } else {
+    el.textContent = fmtFn(to);
+    if (color) el.style.color = color;
+  }
+}
 function renderOverview() {
   const { income, expense, net } = totals();
   const monthlyBudget = state.user.monthlyBudget || 0;
@@ -201,10 +226,10 @@ function renderOverview() {
     el.textContent = value;
     if (color) el.style.color = color;
   };
-  set('#val-income', fmt(income));
-  set('#val-expense', fmt(expense));
-  set('#val-savings', fmt(net), net >= 0 ? 'var(--income)' : 'var(--expense)');
-  set('#val-budget', fmt(budgetLeft), budgetLeft >= 0 ? 'var(--income)' : 'var(--expense)');
+  animateNum('#val-income', parseFloat($('#val-income')?.textContent.replace(/[^\d.-]/g,'')||0), income, fmt);
+  animateNum('#val-expense', parseFloat($('#val-expense')?.textContent.replace(/[^\d.-]/g,'')||0), expense, fmt);
+  animateNum('#val-savings', parseFloat($('#val-savings')?.textContent.replace(/[^\d.-]/g,'')||0), net, fmt, net >= 0 ? 'var(--income)' : 'var(--expense)');
+  animateNum('#val-budget', parseFloat($('#val-budget')?.textContent.replace(/[^\d.-]/g,'')||0), budgetLeft, fmt, budgetLeft >= 0 ? 'var(--income)' : 'var(--expense)');
   set('#sub-income', 'Total received this month');
   set('#sub-expense', 'Total spent this month');
   set('#sub-savings', net >= 0 ? 'You saved this month' : 'Over budget this month');
