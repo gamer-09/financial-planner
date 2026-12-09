@@ -545,8 +545,26 @@ select option:hover {
   color: var(--ink);
 }
 
-/* ---- BUTTONS ---- */
-.form-foot { display: flex; gap: 10px; margin-top: 4px; }
+/* ---- TYPE PILL (transaction type toggle) ---- */
+.tx-type-toggle {
+  display: flex; gap: 6px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--panel-edge);
+  border-radius: 14px;
+  padding: 4px;
+}
+.type-pill {
+  flex: 1; padding: 10px; border-radius: 12px;
+  border: none; background: transparent; color: var(--ink-soft);
+  font-size: 14px; font-weight: 700; cursor: pointer;
+  transition: var(--transition-spring);
+}
+.type-pill:hover { background: rgba(255,255,255,0.12); color: var(--ink); }
+.type-pill.active {
+  background: var(--accent-gradient);
+  color: #fff; box-shadow: 0 0 30px var(--accent-glow);
+}
+
 .btn {
   flex: 1; padding: 13px 20px; border-radius: 12px; border: none;
   font-size: 14px; font-weight: 700; cursor: pointer; transition: var(--transition-spring);
