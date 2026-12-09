@@ -112,6 +112,14 @@ section > *,
 @keyframes drift2 { 0%,100%{transform:translate(0,0) scale(1);} 50%{transform:translate(-30px,30px) scale(1.04);} }
 @keyframes drift3 { 0%,100%{transform:translate(0,0) scale(1);} 50%{transform:translate(20px,-30px) scale(1.03);} }
 
+/* Mesh subtler in light theme */
+[data-theme="light"] .blob {
+  opacity: 0.15;
+}
+[data-theme="light"] .blob-1 { background: #a78bfa; }
+[data-theme="light"] .blob-2 { background: #60a5fa; }
+[data-theme="light"] .blob-3 { background: #34d399; }
+
 /* ---- SHELL ---- */
 .shell {
   max-width: 1000px; margin: 0 auto; padding: 24px 16px 90px; position: relative; z-index: 1;
