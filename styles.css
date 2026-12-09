@@ -387,6 +387,7 @@ input[type="file"]::-webkit-file-upload-button {
 .custom-select-option {
   padding: 10px 12px; color: var(--ink); cursor: pointer;
   font-size: 14px; border-bottom: 1px solid var(--panel-edge);
+  background: var(--panel);
 }
 .custom-select-option:last-child { border-bottom: none; }
 .custom-select-option:hover { background: var(--accent); color: #fff; }
