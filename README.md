@@ -1,0 +1,85 @@
+# FLOW // Financial Planner & Tracker
+
+A modern, single-page financial planner that tracks your money **from the beginning of the month to the end of it**. Built with income, expenditure, savings, and budget tracking — plus charts, export/import, and local data persistence.
+
+[**View live demo →**](https://samueludodong9.github.io/financial-planner/) *(once published to GitHub Pages)*
+
+## What it tracks
+
+| Pillar | What it does |
+|--------|--------------|
+| **Income** | Log salary, freelance, investment, or any income with category, note, and date |
+| **Expenditure** | Log spending by category (food, transport, housing, etc.) and see monthly totals |
+| **Savings** | Create savings goals (emergency fund, vacation, etc.), add funds, watch progress bars fill |
+| **Budget** | Set monthly spending limits per category and track spent vs. limit with over-budget alerts |
+
+All tracking is scoped to the **current month**. Navigate months backward/forward to review past or plan ahead.
+
+## Modern design
+
+- Glassmorphism cards with a gradient mesh background
+- Indigo/violet accent palette with emerald (income) / rose (expense) semantics
+- Responsive layout (mobile-first)
+- Chart.js doughnut (income vs. expenses) + bar chart (6-month trend)
+- Slide-out sheets, toasts, and smooth transitions
+
+## Quick start
+
+Open `index.html` directly in any browser — no build step, no install:
+
+```bash
+cd financial-planner
+# Option A: open directly
+start index.html        # Windows
+open index.html         # macOS
+
+# Option B: serve locally (recommended)
+python3 -m http.server 8000
+# then open http://localhost:8000
+```
+
+Data is saved to `localStorage`, so it persists across page reloads (per browser/device).
+
+## Features
+
+- **Dashboard** — income, expenses, net savings, and budget-left overview cards
+- **Charts** — income vs. expenses (doughnut) and 6-month income/expense trend (bar)
+- **Transactions** — add income/expense with category, note, date; filter All / Income / Expense; delete
+- **Budget** — per-category monthly limits with progress % and over-budget highlighting
+- **Savings goals** — target amount, saved amount, progress bar, "add funds"
+- **Settings** — overall monthly budget, currency (USD/INR/GBP/EUR/JPY), export JSON backup, import JSON, reset all data
+- **Month navigation** — previous/next month; totals, budgets, and charts always reflect the selected month
+
+## Testing
+
+Automated tests live in `tests/test.js` (48 assertions, run in Node with a mocked browser). They cover month navigation wrap-around, income/expense/net totals, month-scoped filtering, budget spent/percent/over-budget, savings progress/reached, monthly trend, import/export round-trip, invalid-import handling, and localStorage persistence across a simulated new page load.
+
+```bash
+node tests/test.js
+# → 48 passed, 0 failed
+```
+
+## Publishing to GitHub Pages
+
+This repo is configured as a static site (HTML/CSS/JS only), so it works on GitHub Pages with no build.
+
+1. Push to a GitHub repository (e.g. `samueludodong9/financial-planner`).
+2. In the repo → **Settings → Pages** → Build and deployment → Source: **Deploy from a branch** → branch: `main` (or `master`), folder: `/ (root)`.
+3. Save. The site publishes to `https://<user>.github.io/financial-planner/`.
+
+## Project structure
+
+```
+financial-planner/
+├── index.html        # App shell (Chart.js loaded via CDN)
+├── styles.css        # Modern glassmorphism + gradient mesh styles
+├── app.js            # State, pure calc logic, DOM rendering, charts
+├── tests/
+│   └── test.js       # 48 automated assertions (Node)
+├── README.md
+└── .gitignore
+```
+
+## License
+
+MIT — free to use and modify.
