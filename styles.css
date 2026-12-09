@@ -4,61 +4,65 @@
    ============================================ */
 
 :root {
-  /* Brand */
-  --ink:        #0f172a;
-  --ink-soft:   #334155;
-  --mute:       #64748b;
-  --paper:      #0f172a;
-  --panel:      rgba(255, 255, 255, 0.08);
-  --panel-strong: rgba(255, 255, 255, 0.12);
-  --panel-edge: rgba(148, 163, 184, 0.15);
+  /* Brand — DARK THEME (default) */
+  --ink:        #f8fafc;
+  --ink-soft:   #cbd5e1;
+  --mute:       #94a3b8;
+  --paper:      #020617;
+  --panel:      rgba(255, 255, 255, 0.04);
+  --panel-strong: rgba(255, 255, 255, 0.07);
+  --panel-edge: rgba(255, 255, 255, 0.12);
+  --panel-glow: rgba(99, 102, 241, 0.10);
 
   /* Accents */
   --accent:     #6366f1;
   --accent-2:   #a855f7;
-  --accent-dim: rgba(99, 102, 241, 0.12);
-  --accent-glow: rgba(99, 102, 241, 0.35);
+  --accent-dim: rgba(99, 102, 241, 0.15);
+  --accent-glow: rgba(99, 102, 241, 0.40);
 
   --income:     #10b981;
-  --income-dim: rgba(16, 185, 129, 0.12);
+  --income-dim: rgba(16, 185, 129, 0.15);
   --expense:    #ef4444;
-  --expense-dim: rgba(239, 68, 68, 0.12);
+  --expense-dim: rgba(239, 68, 68, 0.15);
   --savings:    #3b82f6;
-  --savings-dim: rgba(59, 130, 246, 0.12);
+  --savings-dim: rgba(59, 130, 246, 0.15);
   --budget:     #f59e0b;
-  --budget-dim: rgba(245, 158, 11, 0.12);
+  --budget-dim: rgba(245, 158, 11, 0.15);
 
   /* UI */
   --radius: 16px;
-  --shadow: 0 20px 40px -12px rgba(15, 23, 42, 0.1);
-  --shadow-sm: 0 4px 12px -4px rgba(15, 23, 42, 0.08);
+  --shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 4px 12px -4px rgba(0, 0, 0, 0.2);
   --transition: all 220ms cubic-bezier(0.4, 0, 0.2, 1);
 
   --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  background: #020617;
 }
 
 /* ---- LIGHT THEME OVERRIDES ---- */
 [data-theme="light"] {
+  /* Brand — LIGHT THEME */
   --ink:        #0f172a;
   --ink-soft:   #334155;
   --mute:       #64748b;
   --paper:      #f8fafc;
-  --panel:      rgba(255, 255, 255, 0.9);
-  --panel-strong: rgba(255, 255, 255, 1);
-  --panel-edge: rgba(148, 163, 184, 0.25);
-  --panel-glow: rgba(148, 163, 184, 0.08);
+  --panel:      rgba(0, 0, 0, 0.03);
+  --panel-strong: rgba(0, 0, 0, 0.06);
+  --panel-edge: rgba(0, 0, 0, 0.08);
+  --panel-glow: rgba(99, 102, 241, 0.06);
 
   --accent-dim: rgba(99, 102, 241, 0.10);
   --accent-glow: rgba(99, 102, 241, 0.25);
 
-  --income-dim: rgba(16, 185, 129, 0.10);
-  --expense-dim: rgba(239, 68, 68, 0.10);
-  --savings-dim: rgba(59, 130, 246, 0.10);
-  --budget-dim: rgba(245, 158, 11, 0.10);
+  --income-dim: rgba(16, 185, 129, 0.12);
+  --expense-dim: rgba(239, 68, 68, 0.12);
+  --savings-dim: rgba(59, 130, 246, 0.12);
+  --budget-dim: rgba(245, 158, 11, 0.12);
 
-  --shadow: 0 20px 40px -12px rgba(15, 23, 42, 0.06);
-  --shadow-sm: 0 4px 12px -4px rgba(15, 23, 42, 0.04);
+  --shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.08);
+  --shadow-sm: 0 4px 12px -4px rgba(0, 0, 0, 0.04);
 
   background: #f1f5f9;
 }
