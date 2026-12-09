@@ -667,9 +667,11 @@ if (document.readyState === 'loading') {
   init();
 }
 
-// Global error handler so failures surface as toasts instead of silent death
-globalThis.addEventListener('error', (e) => {
-  console.error('Flow app error:', e.message);
-  try { showToast('Error: ' + (e.message || 'unknown error'), 5000); } catch (_) {}
-});
+// Global error handler so failures surface as toasts instead of silent death (browser only)
+if (typeof globalThis.addEventListener === 'function') {
+  globalThis.addEventListener('error', (e) => {
+    console.error('Flow app error:', e.message);
+    try { showToast('Error: ' + (e.message || 'unknown error'), 5000); } catch (_) {}
+  });
+}
 
