@@ -2,7 +2,7 @@
 
 A modern, single-page financial planner that tracks your money **from the beginning of the month to the end of it**. Built with income, expenditure, savings, and budget tracking — plus charts, export/import, and local data persistence.
 
-[**View live demo →**](https://gamer-09.github.io/financial-planner/) *(live once GitHub Pages is enabled — one click in repo Settings → Pages)*
+[**View live demo →**](https://gamer-09.github.io/financial-planner/)
 
 ## What it tracks
 
@@ -18,7 +18,9 @@ All tracking is scoped to the **current month**. Navigate months backward/forwar
 ## Modern design
 
 - Glassmorphism cards with a gradient mesh background
-- Indigo/violet accent palette with emerald (income) / rose (expense) semantics
+- **Dark / Light / System theme** — dark theme uses dark panels (#0f172a) with light text; light theme uses light panels (#f8fafc) with dark text
+- Indigo/violet accent palette with customizable accent color
+- Emerald (income) / rose (expense) semantics
 - Responsive layout (mobile-first)
 - Chart.js doughnut (income vs. expenses) + bar chart (6-month trend)
 - Slide-out sheets, toasts, and smooth transitions
@@ -47,8 +49,19 @@ Data is saved to `localStorage`, so it persists across page reloads (per browser
 - **Transactions** — add income/expense with category, note, date; filter All / Income / Expense; delete
 - **Budget** — per-category monthly limits with progress % and over-budget highlighting
 - **Savings goals** — target amount, saved amount, progress bar, "add funds"
-- **Settings** — overall monthly budget, currency (USD/INR/GBP/EUR/JPY), export JSON backup, import JSON, reset all data
-- **Month navigation** — previous/next month; totals, budgets, and charts always reflect the selected month
+- **Settings** — display name, currency (USD/INR/GBP/EUR/JPY), monthly budget limit + reset day, dark/light/system theme, accent color picker, budget/over-budget alert toggles, export/import JSON backup, clear transactions, reset all data
+- **Month navigation** — previous/next month/today reset; totals, budgets, and charts always reflect the selected month
+
+## Settings panel
+
+The settings page includes:
+
+- **Profile** — display name and currency
+- **Monthly Budget** — overall spending limit and budget reset day
+- **Appearance** — Dark / Light / System theme toggle, accent color picker
+- **Alerts** — budget limit warning (80% threshold) and over-budget warning toggles
+- **Data & Backup** — export JSON, import JSON, clear transactions, reset everything
+- **About** — version and tech stack info
 
 ## Testing
 
