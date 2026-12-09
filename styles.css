@@ -9,8 +9,8 @@
   --ink-soft:   #cbd5e1;
   --mute:       #94a3b8;
   --paper:      #020617;
-  --panel:      rgba(255, 255, 255, 0.04);
-  --panel-strong: rgba(255, 255, 255, 0.07);
+  --panel:      rgba(0, 0, 0, 0.25);
+  --panel-strong: rgba(0, 0, 0, 0.35);
   --panel-edge: rgba(255, 255, 255, 0.12);
   --panel-glow: rgba(99, 102, 241, 0.10);
 
