@@ -6,12 +6,14 @@ const STORAGE_KEY = 'flow-planner-v1';
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 
 let state = {
-  user: { name: 'User', currency: '$', monthlyBudget: 0 },
+  user: { name: 'User', currency: '$', monthlyBudget: 0, theme: 'dark', accent: '#6366f1', budgetDay: 1, alertBudget: true, alertOver: true },
   transactions: [],
   budgets: [],
   savings: [],
 };
 let viewMonth = null;
+let themeMedia = null;
+const warned = { budgetNear: false, budgetOver: false };
 
 function uid() { return crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36)+Math.random().toString(36).slice(2,9); }
 
@@ -25,7 +27,13 @@ function load() {
       state = { ...state, ...data };
     }
   } catch (e) { console.warn('load failed', e); }
-  if (!state.user) state.user = { name: 'User', currency: '$', monthlyBudget: 0 };
+  if (!state.user) state.user = { name: 'User', currency: '$', monthlyBudget: 0, theme: 'dark', accent: '#6366f1', budgetDay: 1, alertBudget: true, alertOver: true };
+  // backfill any missing user fields
+  if (state.user.theme === undefined) state.user.theme = 'dark';
+  if (state.user.accent === undefined) state.user.accent = '#6366f1';
+  if (state.user.budgetDay === undefined) state.user.budgetDay = 1;
+  if (state.user.alertBudget === undefined) state.user.alertBudget = true;
+  if (state.user.alertOver === undefined) state.user.alertOver = true;
   if (!state.transactions) state.transactions = [];
   if (!state.budgets) state.budgets = [];
   if (!state.savings) state.savings = [];
@@ -201,6 +209,23 @@ function renderOverview() {
   set('#sub-expense', 'Total spent this month');
   set('#sub-savings', net >= 0 ? 'You saved this month' : 'Over budget this month');
   set('#sub-budget', monthlyBudget > 0 ? 'vs monthly budget of ' + fmt(monthlyBudget) : 'Set a monthly budget');
+
+  // Budget warning system — actually fires
+  if (monthlyBudget > 0) {
+    const pct = monthlyBudget > 0 ? (expense / monthlyBudget) * 100 : 0;
+    if (state.user.alertOver && expense > monthlyBudget && !warned.budgetOver) {
+      warned.budgetOver = true;
+      setTimeout(() => showToast('⚠ Over budget: spent ' + fmt(expense) + ' of ' + fmt(monthlyBudget) + ' this month', 6000), 300);
+    } else if (expense <= monthlyBudget) {
+      warned.budgetOver = false;
+    }
+    if (state.user.alertBudget && pct >= 80 && expense <= monthlyBudget && !warned.budgetNear) {
+      warned.budgetNear = true;
+      setTimeout(() => showToast('⚠ Budget warning: ' + Math.round(pct) + '% of monthly budget used', 5000), 300);
+    } else if (pct < 80) {
+      warned.budgetNear = false;
+    }
+  }
 }
 function renderBudgets() {
   const list = $('#budget-list');
@@ -554,11 +579,30 @@ function openAddFunds(goal) {
   sheetBody.querySelector('#af-cancel').addEventListener('click', closeSheet);
 }
 function applyTheme(theme) {
-  if (typeof document !== 'undefined' && document.documentElement) {
-    document.documentElement.setAttribute('data-theme', theme);
+  const root = typeof document !== 'undefined' && document.documentElement;
+  if (!root) { state.user.theme = theme; save(); return; }
+
+  let resolved = theme;
+  if (theme === 'system') {
+    resolved = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
+  root.setAttribute('data-theme', resolved);
+  root.setAttribute('data-theme-raw', theme);
   state.user.theme = theme;
   save();
+
+  // listen for system theme changes
+  if (theme === 'system' && window.matchMedia) {
+    if (themeMedia) themeMedia.removeListener(onSystemThemeChange);
+    themeMedia = window.matchMedia('(prefers-color-scheme: dark)');
+    themeMedia.addListener(onSystemThemeChange);
+  }
+}
+function onSystemThemeChange(e) {
+  if (state.user.theme !== 'system') return;
+  const resolved = e.matches ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', resolved);
+  renderAll();
 }
 
 function openSettings() {
@@ -672,9 +716,11 @@ function openSettings() {
   // Profile + budget save
   sheetBody.querySelector('#st-save')?.addEventListener('click', () => {
     const nameEl = sheetBody.querySelector('#st-name');
+    const currencyEl = sheetBody.querySelector('#st-currency');
     const budgetEl = sheetBody.querySelector('#st-budget');
     const budgetDayEl = sheetBody.querySelector('#st-budget-day');
     if (nameEl) state.user.name = nameEl.value.trim() || 'User';
+    if (currencyEl) state.user.currency = currencyEl.value;
     if (budgetEl) state.user.monthlyBudget = parseFloat(budgetEl.value) || 0;
     if (budgetDayEl) state.user.budgetDay = parseInt(budgetDayEl.value);
     save(); closeSheet(); renderAll(); showToast('Settings saved');
