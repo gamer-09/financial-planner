@@ -346,6 +346,15 @@ input, select {
   transition: var(--transition); outline: none;
 }
 input:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-dim); }
+select option {
+  background: var(--panel-strong);
+  color: var(--ink);
+  padding: 8px;
+}
+select option:checked {
+  background: var(--accent);
+  color: #fff;
+}
 .tx-type-toggle { display: flex; gap: 5px; background: var(--panel-edge); padding: 4px; border-radius: 10px; }
 .type-pill { flex: 1; padding: 9px; border-radius: 8px; border: none; background: transparent; color: var(--mute); font-weight: 600; font-size: 12.5px; cursor: pointer; transition: var(--transition); text-align: center; }
 .type-pill.active { background: var(--accent); color: #fff; box-shadow: var(--shadow-sm); }
