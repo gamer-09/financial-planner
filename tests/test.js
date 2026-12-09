@@ -67,7 +67,7 @@ globalObj.File = function (content, name) { this.text = content; this.name = nam
 
 // ---------------- Load app.js ----------------
 const appSrc = fs.readFileSync(__dirname + '/../app.js', 'utf8');
-const sandbox = { ...globalObj, module: {}, exports: {}, require: () => {} };
+const sandbox = { ...globalObj, window: globalObj, module: {}, exports: {}, require: () => {} };
 vm.createContext(sandbox);
 vm.runInContext(appSrc, sandbox);
 
