@@ -38,6 +38,31 @@
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 }
 
+/* ---- LIGHT THEME OVERRIDES ---- */
+[data-theme="light"] {
+  --ink:        #0f172a;
+  --ink-soft:   #334155;
+  --mute:       #64748b;
+  --paper:      #f8fafc;
+  --panel:      rgba(255, 255, 255, 0.9);
+  --panel-strong: rgba(255, 255, 255, 1);
+  --panel-edge: rgba(148, 163, 184, 0.25);
+  --panel-glow: rgba(148, 163, 184, 0.08);
+
+  --accent-dim: rgba(99, 102, 241, 0.10);
+  --accent-glow: rgba(99, 102, 241, 0.25);
+
+  --income-dim: rgba(16, 185, 129, 0.10);
+  --expense-dim: rgba(239, 68, 68, 0.10);
+  --savings-dim: rgba(59, 130, 246, 0.10);
+  --budget-dim: rgba(245, 158, 11, 0.10);
+
+  --shadow: 0 20px 40px -12px rgba(15, 23, 42, 0.06);
+  --shadow-sm: 0 4px 12px -4px rgba(15, 23, 42, 0.04);
+
+  background: #f1f5f9;
+}
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 html {

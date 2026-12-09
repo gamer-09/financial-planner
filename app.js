@@ -553,70 +553,202 @@ function openAddFunds(goal) {
   });
   sheetBody.querySelector('#af-cancel').addEventListener('click', closeSheet);
 }
+function applyTheme(theme) {
+  if (typeof document !== 'undefined' && document.documentElement) {
+    document.documentElement.setAttribute('data-theme', theme);
+  }
+  state.user.theme = theme;
+  save();
+}
+
 function openSettings() {
   const sheet = $('#sheet'); const sheetBody = $('#sheet-body');
   if (!sheet || !sheetBody) return;
   sheet.classList.add('open');
+  const theme = state.user.theme || 'dark';
+  const accent = state.user.accent || '#6366f1';
   sheetBody.innerHTML = `
-    <div class="sheet-head"><div style="display:flex;align-items:center;gap:10px"><div class="mark" style="width:32px;height:32px;font-size:15px;background:var(--accent-dim);color:var(--accent)">&#9881;</div><div><div class="brand-sub" style="color:var(--mute)">Settings</div><div style="font-weight:700;color:var(--ink);font-size:15px">Preferences &amp; data</div></div></div><button class="sheet-close">&#215;</button></div>
-    <form class="form">
-      <div class="form-row wide">
-        <label>Monthly budget (overall)</label>
-        <input type="number" id="st-budget" step="0.01" min="0" placeholder="0.00" value="${state.user.monthlyBudget || 0}">
-      </div>
-      <div class="form-row wide">
-        <label>Currency</label>
-        <select id="st-currency">
-          <option value="$" ${state.user.currency==='$'?'selected':''}>$ USD</option>
-          <option value="&#8377;" ${state.user.currency==='&#8377;'?'selected':''}>&#8377; INR</option>
-          <option value="&#8356;" ${state.user.currency==='&#8356;'?'selected':''}>&#8356; GBP</option>
-          <option value="&#8364;" ${state.user.currency==='&#8364;'?'selected':''}>&#8364; EUR</option>
-          <option value="&#165;" ${state.user.currency==='&#165;'?'selected':''}>&#165; JPY</option>
-        </select>
-      </div>
-      <div class="form-foot" style="justify-content:space-between">
-        <button type="button" class="btn btn-ghost" id="st-cancel">Cancel</button>
-        <div style="display:flex;gap:8px">
-          <button type="button" class="btn btn-danger" id="st-export">Export JSON</button>
-          <button type="button" class="btn btn-primary" id="st-save">Save</button>
+    <div class="sheet-head"><div style="display:flex;align-items:center;gap:10px"><div class="mark" style="width:32px;height:32px;font-size:15px;background:var(--accent-dim);color:var(--accent)">&#9881;</div><div><div class="brand-sub" style="color:var(--mute)">Settings</div><div style="font-weight:700;color:var(--ink);font-size:15px">Preferences &amp; account</div></div></div><button class="sheet-close">&#215;</button></div>
+    <div class="form" style="gap:18px">
+      <!-- PROFILE -->
+      <div style="border-bottom:1px solid var(--panel-edge);padding-bottom:10px">
+        <div style="font-weight:700;color:var(--ink-soft);font-size:11px;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:10px">Profile</div>
+        <div class="form-row wide">
+          <label>Display name</label>
+          <input type="text" id="st-name" placeholder="Your name" value="${escHtml(state.user.name || 'User')}">
+        </div>
+        <div class="form-row wide">
+          <label>Currency</label>
+          <select id="st-currency">
+            <option value="$" ${state.user.currency==='$'?'selected':''}>$ USD</option>
+            <option value="&#8377;" ${state.user.currency==='&#8377;'?'selected':''}>&#8377; INR</option>
+            <option value="&#8356;" ${state.user.currency==='&#8356;'?'selected':''}>&#8356; GBP</option>
+            <option value="&#8364;" ${state.user.currency==='&#8364;'?'selected':''}>&#8364; EUR</option>
+            <option value="&#165;" ${state.user.currency==='&#165;'?'selected':''}>&#165; JPY</option>
+          </select>
         </div>
       </div>
-    </form>
-    <div style="margin-top:16px;border-top:1px solid var(--panel-edge);padding-top:12px;display:flex;flex-direction:column;gap:8px">
-      <label style="font-size:10px;font-weight:600;color:var(--ink-soft);text-transform:uppercase;letter-spacing:0.5px">Import / Reset</label>
-      <input type="file" id="st-import" accept=".json,application/json">
-      <button type="button" class="btn btn-ghost" id="st-reset" style="color:var(--expense)">Reset all data</button>
+
+      <!-- BUDGET -->
+      <div style="border-bottom:1px solid var(--panel-edge);padding-bottom:10px">
+        <div style="font-weight:700;color:var(--ink-soft);font-size:11px;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:10px">Monthly Budget</div>
+        <div class="form-row wide">
+          <label>Overall monthly budget limit</label>
+          <input type="number" id="st-budget" step="0.01" min="0" placeholder="0.00" value="${state.user.monthlyBudget || 0}">
+          <span style="font-size:11px;color:var(--mute);font-family:var(--font-mono)">Alerts when spending nears this limit</span>
+        </div>
+        <div class="form-row wide">
+          <label>Budget resets on day of month</label>
+          <select id="st-budget-day">
+            ${[1,15,28].map(d => `<option value="${d}" ${state.user.budgetDay==d?'selected':''}>${d}${d===1?'st':d===15?'th':'th'}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+
+      <!-- APPEARANCE -->
+      <div style="border-bottom:1px solid var(--panel-edge);padding-bottom:10px">
+        <div style="font-weight:700;color:var(--ink-soft);font-size:11px;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:10px">Appearance</div>
+        <div class="form-row wide">
+          <label>Theme</label>
+          <select id="st-theme">
+            <option value="dark" ${theme==='dark'?'selected':''}>Dark</option>
+            <option value="light" ${theme==='light'?'selected':''}>Light</option>
+            <option value="system" ${theme==='system'?'selected':''}>System</option>
+          </select>
+        </div>
+        <div class="form-row wide">
+          <label>Accent color</label>
+          <input type="color" id="st-accent" value="${accent}">
+        </div>
+      </div>
+
+      <!-- NOTIFICATIONS -->
+      <div style="border-bottom:1px solid var(--panel-edge);padding-bottom:10px">
+        <div style="font-weight:700;color:var(--ink-soft);font-size:11px;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:10px">Alerts</div>
+        <label style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--panel-edge);cursor:pointer">
+          <span>Budget limit warning</span>
+          <label style="position:relative;display:inline-block;width:36px;height:20px;margin:0">
+            <input type="checkbox" id="st-alert-budget" ${state.user.alertBudget!==false?'checked':''} style="opacity:0;width:0;height:0;position:absolute">
+            <span style="position:absolute;inset:0;background:var(--panel-edge);border-radius:20px;transition:background 0.2s"></span>
+            <span style="position:absolute;top:2px;left:2px;width:16px;height:16px;background:#fff;border-radius:50%;transition:transform 0.2s;${state.user.alertBudget!==false?'transform:translateX(16px);background:var(--accent)':''}"></span>
+          </label>
+        </label>
+        <label style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;cursor:pointer">
+          <span>Over-budget warning</span>
+          <label style="position:relative;display:inline-block;width:36px;height:20px;margin:0">
+            <input type="checkbox" id="st-alert-over" ${state.user.alertOver!==false?'checked':''} style="opacity:0;width:0;height:0;position:absolute">
+            <span style="position:absolute;inset:0;background:var(--panel-edge);border-radius:20px;transition:background 0.2s"></span>
+            <span style="position:absolute;top:2px;left:2px;width:16px;height:16px;background:#fff;border-radius:50%;transition:transform 0.2s;${state.user.alertOver!==false?'transform:translateX(16px);background:var(--expense)':''}"></span>
+          </label>
+        </label>
+      </div>
+
+      <!-- DATA & BACKUP -->
+      <div>
+        <div style="font-weight:700;color:var(--ink-soft);font-size:11px;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:10px">Data &amp; Backup</div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <button type="button" class="btn btn-ghost" id="st-export" style="text-align:left">&#128193; Export all data (JSON)</button>
+          <button type="button" class="btn btn-ghost" id="st-import-btn" style="text-align:left">&#128203; Import from JSON file</button>
+          <input type="file" id="st-import" accept=".json,application/json" style="display:none">
+          <button type="button" class="btn btn-ghost" id="st-clear" style="text-align:left;color:var(--mute)">&#128465; Clear all transactions</button>
+          <button type="button" class="btn btn-danger" id="st-reset" style="text-align:left">&#128466; Reset everything</button>
+        </div>
+      </div>
+
+      <!-- ABOUT -->
+      <div style="border-top:1px solid var(--panel-edge);padding-top:10px">
+        <div style="font-weight:700;color:var(--ink-soft);font-size:11px;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:10px">About</div>
+        <div style="font-size:12px;color:var(--mute);line-height:1.6">
+          FLOW Financial Planner &amp; Tracker v1.0<br>
+          Built with HTML, CSS, JavaScript + Chart.js<br>
+          Data stored locally in your browser (localStorage)
+        </div>
+      </div>
     </div>
   `;
+
   sheetBody.querySelector('.sheet-close')?.addEventListener('click', closeSheet);
-  sheetBody.querySelector('#st-save').addEventListener('click', () => {
-    state.user.monthlyBudget = parseFloat(sheetBody.querySelector('#st-budget').value) || 0;
-    state.user.currency = sheetBody.querySelector('#st-currency').value;
+
+  // Profile + budget save
+  sheetBody.querySelector('#st-save')?.addEventListener('click', () => {
+    const nameEl = sheetBody.querySelector('#st-name');
+    const budgetEl = sheetBody.querySelector('#st-budget');
+    const budgetDayEl = sheetBody.querySelector('#st-budget-day');
+    if (nameEl) state.user.name = nameEl.value.trim() || 'User';
+    if (budgetEl) state.user.monthlyBudget = parseFloat(budgetEl.value) || 0;
+    if (budgetDayEl) state.user.budgetDay = parseInt(budgetDayEl.value);
     save(); closeSheet(); renderAll(); showToast('Settings saved');
   });
-  sheetBody.querySelector('#st-cancel').addEventListener('click', closeSheet);
-  sheetBody.querySelector('#st-export').addEventListener('click', () => {
+
+  // Theme
+  sheetBody.querySelector('#st-theme')?.addEventListener('change', (e) => {
+    applyTheme(e.target.value);
+    applyAccent();
+    showToast('Theme changed');
+  });
+
+  // Accent color
+  sheetBody.querySelector('#st-accent')?.addEventListener('input', (e) => {
+    state.user.accent = e.target.value;
+    document.documentElement.style.setProperty('--accent', e.target.value);
+    save(); showToast('Accent updated');
+  });
+
+  // Toggle switches
+  sheetBody.querySelector('#st-alert-budget')?.addEventListener('change', (e) => {
+    state.user.alertBudget = e.target.checked; save();
+  });
+  sheetBody.querySelector('#st-alert-over')?.addEventListener('change', (e) => {
+    state.user.alertOver = e.target.checked; save();
+  });
+
+  // Export
+  sheetBody.querySelector('#st-export')?.addEventListener('click', () => {
     const blob = new Blob([exportData()], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a'); a.href = url; a.download = 'flow-planner-backup.json'; a.click();
     URL.revokeObjectURL(url); showToast('Exported');
   });
-  sheetBody.querySelector('#st-import').addEventListener('change', (e) => {
+
+  // Import
+  sheetBody.querySelector('#st-import-btn')?.addEventListener('click', () => {
+    sheetBody.querySelector('#st-import')?.click();
+  });
+  sheetBody.querySelector('#st-import')?.addEventListener('change', (e) => {
     const f = e.target.files[0]; if (!f) return;
     const r = new FileReader(); r.onload = (ev) => {
-      try { importData(ev.target.result); closeSheet(); renderAll(); showToast('Imported'); } catch (err) { showToast('Invalid file', 1500); }
+      try { importData(ev.target.result); applyTheme(state.user.theme || 'dark'); applyAccent(); closeSheet(); renderAll(); showToast('Imported'); } catch (err) { showToast('Invalid file', 1500); }
     }; r.readAsText(f);
   });
-  sheetBody.querySelector('#st-reset').addEventListener('click', () => {
-    if (!confirm('Reset all data? This cannot be undone.')) return;
-    resetData(); closeSheet(); renderAll(); showToast('Data reset');
+
+  // Clear transactions only
+  sheetBody.querySelector('#st-clear')?.addEventListener('click', () => {
+    if (!confirm('Delete all transactions? Budgets and goals will be kept.')) return;
+    state.transactions = []; save(); closeSheet(); renderAll(); showToast('Transactions cleared');
   });
+
+  // Reset all
+  sheetBody.querySelector('#st-reset')?.addEventListener('click', () => {
+    if (!confirm('Reset everything? This cannot be undone.')) return;
+    resetData(); applyTheme('dark'); applyAccent(); closeSheet(); renderAll(); showToast('Data reset');
+  });
+}
+
+function applyAccent() {
+  const accent = state.user.accent || '#6366f1';
+  if (typeof document !== 'undefined' && document.documentElement) {
+    document.documentElement.style.setProperty('--accent', accent);
+  }
 }
 
 /* ================= Init ================= */
 function init() {
   load();
   if (!viewMonth) viewMonth = new Date().toISOString().slice(0,7);
+
+  // Apply persisted theme & accent on load
+  applyTheme(state.user.theme || 'dark');
+  applyAccent();
 
   const prevBtn = $('#prev-month');
   const nextBtn = $('#next-month');
