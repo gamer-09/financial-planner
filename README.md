@@ -2,7 +2,7 @@
 
 A modern, single-page financial planner that tracks your money **from the beginning of the month to the end of it**. Built with income, expenditure, savings, and budget tracking — plus charts, export/import, and local data persistence.
 
-**Demo:** https://gamer-09.github.io/financial-planner/ *(enable GitHub Pages in repo Settings → Pages first)*
+**Live app:** https://gamer-09.github.io/financial-planner/
 
 ## What it tracks
 
