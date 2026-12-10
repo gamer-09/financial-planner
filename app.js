@@ -268,7 +268,7 @@ function renderBudgets() {
     row.innerHTML = `
       <div>
         <div class="budget-name">${escHtml(b.category)}</div>
-        <div class="budget-cat">expense limit &middot; spent ${fmt(b.spent)} / ${fmt(b.limit)}</div>
+        <div class="budget-cat">spent ${fmt(b.spent)} of ${fmt(b.limit)}</div>
       </div>
       <div class="budget-progress"><div class="budget-progress-fill" style="width:${b.pct}%;background:${color}"></div></div>
       <div class="budget-pct" style="color:${b.over?'var(--expense)':'var(--ink-soft)'}">${b.pct}%</div>
@@ -310,7 +310,7 @@ function renderSavings() {
     `;
     grid.appendChild(card);
     card.querySelector('.tx-del').addEventListener('click', () => { removeSaving(s.id); renderAll(); showToast('Goal removed'); });
-    card.querySelector('[data-id="'+s.id+'"]').addEventListener('click', (e) => {
+    card.querySelector('.chip-outline[data-id="'+s.id+'"]').addEventListener('click', (e) => {
       e.stopPropagation();
       openAddFunds(s);
     });
@@ -395,12 +395,13 @@ function renderCharts() {
       data: {
         labels: labels,
         datasets: [
-          { label: 'Income', data: income, backgroundColor: 'rgba(16,185,129,0.8)', borderRadius: 6, barThickness: 22 },
-          { label: 'Expenses', data: expense, backgroundColor: 'rgba(239,68,68,0.8)', borderRadius: 6, barThickness: 22 }
+          { label: 'Income', data: income, backgroundColor: 'rgba(16,185,129,0.8)', borderRadius: 6, maxBarThickness: 22 },
+          { label: 'Expenses', data: expense, backgroundColor: 'rgba(239,68,68,0.8)', borderRadius: 6, maxBarThickness: 22 }
         ]
       },
       options: {
         responsive: true, maintainAspectRatio: false,
+        layout: { padding: { top: 8 } },
         plugins: {
           legend: { position: 'top', labels: { color: '#64748b', font: { family: 'Inter', size: 12 }, padding: 20, boxWidth: 14 } },
           tooltip: { mode: 'index', intersect: false }
@@ -522,7 +523,7 @@ function openBudgets() {
   const listEl = sheetBody.querySelector('#budget-current-list');
   if (existing.length) {
     listEl.innerHTML = '<div style="font-weight:600;color:var(--ink-soft);font-size:11px;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px">Current categories</div>' +
-      existing.map(b => `<div class="budget-row" style="padding:10px 12px"><div style="display:flex;justify-content:space-between;align-items:center"><div><div class="budget-name">${escHtml(b.category)}</div><div class="budget-cat">spent ${fmt(b.spent)} / ${fmt(b.limit)}</div></div><div class="budget-pct">${b.pct}%</div><button class="tx-del" data-id="${b.id}">&#215;</button></div></div>`).join('');
+      existing.map(b => `<div class="budget-row sheet-row" style="padding:10px 12px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%"><div style="min-width:0"><div class="budget-name">${escHtml(b.category)}</div><div class="budget-cat">spent ${fmt(b.spent)} / ${fmt(b.limit)}</div></div><div class="budget-pct">${b.pct}%</div><button class="tx-del" data-id="${b.id}">&#215;</button></div></div>`).join('');
     listEl.querySelectorAll('.tx-del').forEach(btn => btn.addEventListener('click', () => { removeBudget(btn.dataset.id); openBudgets(); }));
   } else {
     listEl.innerHTML = '<div class="empty" style="padding:18px">No categories yet.</div>';
@@ -663,10 +664,10 @@ function openSettings() {
           <label>Currency</label>
           <select id="st-currency">
             <option value="$" ${currency === '$' ? 'selected' : ''}>$ USD</option>
-            <option value="&#8377;" ${currency === '&#8377;' ? 'selected' : ''}>&#8377; INR</option>
-            <option value="&#8356;" ${currency === '&#8356;' ? 'selected' : ''}>&#8356; GBP</option>
-            <option value="&#8364;" ${currency === '&#8364;' ? 'selected' : ''}>&#8364; EUR</option>
-            <option value="&#165;" ${currency === '&#165;' ? 'selected' : ''}>&#165; JPY</option>
+            <option value="&#8377;" ${currency === '\u20B9' ? 'selected' : ''}>&#8377; INR</option>
+            <option value="&#163;" ${currency === '\u00A3' ? 'selected' : ''}>&#163; GBP</option>
+            <option value="&#8364;" ${currency === '\u20AC' ? 'selected' : ''}>&#8364; EUR</option>
+            <option value="&#165;" ${currency === '\u00A5' ? 'selected' : ''}>&#165; JPY</option>
           </select>
         </div>
       </div>
@@ -737,6 +738,10 @@ function openSettings() {
           <button type="button" class="btn btn-ghost" id="st-clear" style="text-align:left;color:var(--mute)">&#128465; Clear all transactions</button>
           <button type="button" class="btn btn-danger" id="st-reset" style="text-align:left">&#128466; Reset everything</button>
         </div>
+      </div>
+
+      <div class="form-foot">
+        <button type="button" class="btn btn-primary" id="st-save">Save Settings</button>
       </div>
 
       <!-- ABOUT -->
